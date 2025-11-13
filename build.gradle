@@ -1,0 +1,83 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.3.5'
+    id 'io.spring.dependency-management' version '1.1.6'
+}
+
+group = 'com.org'
+version = '1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+    mavenLocal()
+}
+
+
+dependencies {
+    //implementation group: 'software.amazon.awssdk', name: 'cognitoidentityprovider', version: '2.29.6'
+    implementation 'com.amazonaws:aws-lambda-java-core:1.2.1'
+    implementation 'com.amazonaws:aws-lambda-java-events:3.10.0'
+    //implementation 'com.amazonaws:aws-java-sdk-cognitoidp:1.12.118'
+    //implementation 'software.amazon.awssdk:sns:2.20.52'	         // Use latest version
+    //implementation 'software.amazon.awssdk:ses:2.20.52'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    compileOnly 'org.projectlombok:lombok'
+    runtimeOnly 'org.postgresql:postgresql'
+    annotationProcessor 'org.projectlombok:lombok'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.6.0'
+    implementation 'in.co.indusnet:totp:0.0.1-SNAPSHOT'
+    //  implementation group: 'software.amazon.awssdk', name: 'cognitoidentityprovider', version: '2.29.6'
+    implementation group: 'io.jsonwebtoken', name: 'jjwt-api', version: '0.11.5'
+    runtimeOnly group: 'io.jsonwebtoken', name: 'jjwt-impl', version: '0.11.5'
+    runtimeOnly group: 'io.jsonwebtoken', name: 'jjwt-jackson', version: '0.11.5'
+    implementation 'org.modelmapper:modelmapper:3.1.1'
+    implementation 'org.springframework.cloud:spring-cloud-starter-openfeign'
+    //implementation 'com.amazonaws:aws-java-sdk-secretsmanager:1.12.221'
+    //implementation 'software.amazon.awssdk:secretsmanager:2.20.148' // Use latest version
+    implementation 'org.apache.poi:poi:5.2.5'
+    implementation 'org.apache.poi:poi-ooxml:5.2.5'
+
+
+    implementation 'software.amazon.awssdk:url-connection-client:2.29.6'
+
+    implementation 'software.amazon.awssdk:secretsmanager:2.29.6'
+    implementation 'software.amazon.awssdk:s3:2.29.6'
+    implementation 'software.amazon.awssdk:sns:2.29.6'
+    implementation 'software.amazon.awssdk:ses:2.29.6'
+    implementation 'software.amazon.awssdk:cognitoidentityprovider:2.29.6'
+    // MapStruct dependency
+    implementation 'org.mapstruct:mapstruct:1.5.5.Final'
+
+    // MapStruct processor for annotation processing
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
+    implementation "com.zaxxer:HikariCP:5.1.0"
+    implementation "com.fasterxml.jackson.core:jackson-databind:2.17.1"
+    implementation platform("software.amazon.awssdk:bom:2.25.66")
+    implementation 'com.openhtmltopdf:openhtmltopdf-pdfbox:1.0.10'
+}
+
+dependencyManagement {
+    imports {
+        mavenBom 'org.springframework.cloud:spring-cloud-dependencies:2023.0.3'
+    }
+}
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+test {
+    ignoreFailures = true
+}

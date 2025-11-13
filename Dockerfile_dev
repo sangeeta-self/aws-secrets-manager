@@ -1,0 +1,14 @@
+FROM openjdk:21-jdk-slim
+
+# Create the application directory
+RUN mkdir /app
+
+# Copy the JAR files to the application directory
+COPY build/libs/fusionfunds_echeck_customer_api-0.0.1-SNAPSHOT.jar /app/fusionfunds_echeck_customer_api-0.0.1-SNAPSHOT.jar
+COPY build/libs/fusionfunds_echeck_customer_api-0.0.1-SNAPSHOT-plain.jar /app/fusionfunds_echeck_customer_api-0.0.1-SNAPSHOT-plain.jar
+
+# Set the entry point to run one of the JAR files (adjust according to your use case)
+#ENTRYPOINT ["java", "-Djava.security.egd=file:/dev/./urandom", "-jar", "/app/fusionfunds_echeck_customer_api-0.0.1-SNAPSHOT.jar"]
+
+ENV JAVA_OPTS="-Xms512m -Xmx1024m -XX:MaxMetaspaceSize=256m"
+ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -Djava.security.egd=file:/dev/./urandom -jar /app/fusionfunds_echeck_customer_api-0.0.1-SNAPSHOT.jar"]
